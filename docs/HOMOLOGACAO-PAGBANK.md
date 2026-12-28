@@ -45,7 +45,7 @@ Os dados são de demonstração e ficam só no aparelho. Não há emissão de NF
 Grave a tela da maquininha DEBUG com o celular, em pé, com boa luz. Fale o que está fazendo ou coloque legendas.
 
 1. **Abertura e configuração:** abra o app "Danado de Bom". Na primeira tela, mostre o endereço, digite `loja1`, crie o PIN `1234`, marque "Fixar o app na tela" e salve. O totem abre.
-2. **Montar o carrinho:** toque em "Escanear código de barras" e leia um produto com a câmera. Depois adicione outro pelo catálogo e mostre o carrinho com o total.
+2. **Montar o carrinho:** leia um produto com o leitor de código de barras USB (ligado pelo hub USB-C) ou pelo botão "Escanear código de barras" (câmera). Depois adicione outro pelo catálogo e mostre o carrinho com o total.
 3. **Crédito aprovado:** toque em "Pagar" e escolha crédito. Mostre as mensagens da PlugPag ("aproxime ou insira o cartão", senha), a aprovação e o **comprovante impresso**. Mostre o botão de reimprimir a via do cliente.
 4. **Débito:** repita com débito.
 5. **Pix:** pague com Pix. Mostre o QR Code na tela da máquina e a confirmação.

@@ -10,6 +10,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.text.InputType
+import android.view.KeyEvent
 import android.view.View
 import android.view.WindowManager
 import android.webkit.PermissionRequest
@@ -52,6 +53,9 @@ class MainActivity : Activity() {
         prefs = getSharedPreferences("totem", Context.MODE_PRIVATE)
 
         web = WebView(this)
+        // O leitor de código de barras USB (pelo hub USB-C) funciona como teclado: o WebView precisa ter o foco.
+        web.isFocusable = true
+        web.isFocusableInTouchMode = true
         setContentView(web)
         ponte = PontePlugPag(this, web)
         configurarWebView()
@@ -62,6 +66,7 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         telaCheia()
+        web.requestFocus()
         if (prefs.getBoolean(CHAVE_FIXAR, false)) {
             try {
                 startLockTask()
@@ -141,6 +146,12 @@ class MainActivity : Activity() {
         origemPermitida = "${uri.scheme}://${uri.authority}/"
         val loja = prefs.getString(CHAVE_LOJA, "") ?: ""
         web.loadUrl("${base}maquininha.html#/totem/${Uri.encode(loja)}")
+    }
+
+    // Leitor USB: se o foco saiu do WebView (ex.: depois de um aviso), devolve antes de entregar a tecla.
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.keyCode != KeyEvent.KEYCODE_BACK && !web.hasFocus()) web.requestFocus()
+        return super.dispatchKeyEvent(event)
     }
 
     // O totem não tem "voltar": o cliente não pode sair do app pela tecla do aparelho.

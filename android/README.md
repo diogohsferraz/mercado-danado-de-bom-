@@ -6,7 +6,7 @@ O app **Danado de Bom** roda na Moderninha Smart / Smart 2 e transforma a maquin
 - cobra **crédito, débito e Pix na própria máquina** pela biblioteca **PlugPag** da PagBank, mostrando na tela as mensagens dela ("aproxime o cartão", "digite a senha");
 - **imprime o comprovante da compra** (itens, total e NSU, com a marca "não é documento fiscal") e reimprime a via do cartão. A NFC-e é emitida, mas não é impressa: o totem pergunta se o cliente quer a nota por e-mail;
 - **estorna** o pagamento quando a venda é estornada no painel;
-- usa a câmera da máquina para ler código de barras;
+- lê código de barras pelo leitor USB ligado num hub USB-C (o leitor funciona como teclado) ou pela câmera da máquina;
 - tem modo quiosque (fixa o app na tela) e configuração protegida por PIN.
 
 O app é só uma "casca": a lógica fica no site. Uma atualização do mercado (preços, telas, regras) não exige novo APK nem nova homologação.
