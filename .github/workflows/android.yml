@@ -18,9 +18,31 @@ jobs:
       # O runner ubuntu-latest já traz o Android SDK (ANDROID_HOME); o Gradle baixa a plataforma que faltar.
       - name: Conferir Android SDK
         run: echo "ANDROID_HOME=$ANDROID_HOME" && ls "$ANDROID_HOME/platforms" | tail -3
+      # Chave de assinatura (segredos do repositório). Sem ela, o release sai sem assinatura.
+      - name: Preparar chave de assinatura
+        env:
+          ARQUIVO_B64: ${{ secrets.ASSINATURA_ARQUIVO_BASE64 }}
+        run: |
+          if [ -n "$ARQUIVO_B64" ]; then
+            echo "$ARQUIVO_B64" | base64 -d > "$RUNNER_TEMP/danado.jks"
+            echo "ASSINATURA_ARQUIVO=$RUNNER_TEMP/danado.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::Segredo ASSINATURA_ARQUIVO_BASE64 não cadastrado: o APK release sai sem assinatura."
+          fi
       - name: Compilar APK
         working-directory: android
+        env:
+          ASSINATURA_SENHA: ${{ secrets.ASSINATURA_SENHA }}
         run: ./gradlew --no-daemon assembleDebug assembleRelease --stacktrace
+      - name: Conferir assinatura do release
+        run: |
+          APK=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
+          echo "APK: $APK"
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/apksigner" verify --print-certs "$APK" || echo "::warning::APK release sem assinatura"
+      - name: Apagar chave do runner
+        if: always()
+        run: rm -f "$RUNNER_TEMP/danado.jks"
       - uses: actions/upload-artifact@v4
         with:
           name: totem-danado-de-bom-apk

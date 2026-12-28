@@ -40,7 +40,7 @@ Para compilar no computador: Android Studio → abrir a pasta `android/` → Run
    - impressão do cupom e da via do cartão;
    - estorno pelo painel (abra o painel na própria máquina);
    - leitura de código de barras pela câmera.
-6. **Homologação:** envie o APK para a PagBank, assinado com a sua chave (veja abaixo). Depois de aprovado, a PagBank publica o app na **Loja de Aplicativos** dela, e ele é instalado nas suas Smart 2 de produção.
+6. **Homologação:** envie o APK para a PagBank, assinado com a sua chave (veja abaixo). Depois de aprovado, a PagBank publica o app na **Loja de Aplicativos** dela, e ele é instalado nas suas Smart 2 de produção. O que o portal pede (APK, vídeo e acesso de teste) está em [docs/HOMOLOGACAO-PAGBANK.md](../docs/HOMOLOGACAO-PAGBANK.md).
 
 ### Assinar o APK de produção
 
