@@ -76,7 +76,7 @@ export function abrirCamera(aoLer, { continuo = true } = {}) {
           return;
         }
       }
-      await carregarScript('https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js');
+      await carregarScript('js/vendor/html5-qrcode.min.js'); // cópia local (Apache-2.0): sem depender de unpkg.com
       m.el.querySelector('video').remove();
       const F = window.Html5QrcodeSupportedFormats;
       const leitor = new window.Html5Qrcode('cam-lib', {
